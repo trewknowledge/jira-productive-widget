@@ -362,6 +362,8 @@ test('worklogs land on the chosen day wherever the person is', () => {
   assert.equal(worklogStart('2026-12-14', -300, now), '2026-12-14T17:00:00.000+0000');
   assert.equal(worklogStart('2026-12-15', -300, now), '2026-12-15T15:00:00.000+0000', 'still morning in Toronto');
   assert.equal(worklogStart('2026-12-16', 780, now), '2026-12-15T15:00:00.000+0000', 'already tomorrow in Auckland');
+  const afternoon = Date.parse('2026-12-15T19:51:00Z');
+  assert.equal(worklogStart('2026-12-15', -300, afternoon), '2026-12-15T19:51:00.000+0000', 'not back at noon, below newer entries');
   assert.equal(worklogStart('2026-12-14', 'x', now), '2026-12-14T12:00:00.000+0000');
 });
 
