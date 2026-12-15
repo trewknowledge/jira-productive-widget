@@ -21,18 +21,14 @@ Run the tests with `npm test`.
 
 ## Install
 
-Run every command below from this folder, the one that contains `manifest.yml`. If `node_modules` isn't here yet, run `npm install` first. Keep using the same copy of it: `register` saves the app's ID in that file.
+Run every command below from this folder, the one that contains `manifest.yml`. If `node_modules` isn't here yet, run `npm install` first.
 
-You need Node 24.22.1 or later in the 24 line (the Forge CLI refuses older versions), an Atlassian account that can install apps on your site, and your Productive organization ID, which is the number in the address bar after `app.productive.io/`.
+You need Node 24.22.1 or later in the 24 line (the Forge CLI refuses older versions), an Atlassian account that is a contributor to the app in the [Developer Console](https://developer.atlassian.com/console/myapps/) and can install apps on your site, and your Productive organization ID, which is the number in the address bar after `app.productive.io/`.
 
-Set up once. `register` creates the app under your Atlassian account and writes its ID into `manifest.yml`. Don't run it again later: that would cut the app off from its saved data.
+The app already exists, and its ID is in `manifest.yml`. Log in once:
 
 ```bash
 npx forge login
-```
-
-```bash
-npx forge register "TK Time Tracking"
 ```
 
 ### 1. Test against the Productive sandbox
