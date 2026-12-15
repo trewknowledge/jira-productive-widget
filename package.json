@@ -1,0 +1,27 @@
+{
+  "name": "productive-jira-widget",
+  "version": "0.1.0",
+  "description": "Log time to Productive from a Jira ticket",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "vite --config ui/vite.config.mjs --mode demo",
+    "build": "vite build --config ui/vite.config.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "@forge/bridge": "^7.5.0",
+    "@forge/cli": "^16.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

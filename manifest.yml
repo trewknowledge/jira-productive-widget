@@ -1,0 +1,48 @@
+app:
+  id: ari:cloud:ecosystem::app/8ad7eb58-c6b0-483a-b4c9-79c0b4ed0d53
+  runtime:
+    name: nodejs24.x
+modules:
+  # The same panel twice: Jira shows project admins the second one, which offers to connect the project.
+  jira:issueContext:
+    - key: productive-time-panel
+      title: TK Time Tracking
+      label: Log time
+      resource: ui
+      resolver:
+        function: resolver
+      displayConditions:
+        not:
+          isProjectAdmin: true
+    - key: productive-time-panel-admin
+      title: TK Time Tracking
+      label: Log time
+      resource: ui
+      resolver:
+        function: admin-resolver
+      displayConditions:
+        isProjectAdmin: true
+  jira:projectSettingsPage:
+    - key: productive-project-settings
+      title: TK Time Tracking
+      resource: ui
+      resolver:
+        function: resolver
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: admin-resolver
+      handler: index.adminHandler
+resources:
+  - key: ui
+    path: static/build
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work # Adds worklogs, so Jira's own time totals keep working.
+  external:
+    fetch:
+      backend:
+        - address: https://api.productive.io
+        - address: https://api-sandbox.productive.io

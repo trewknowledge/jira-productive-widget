@@ -1,0 +1,88 @@
+/* Colours are Atlassian design tokens, so the widget follows Jira's light and dark themes. */
+:root {
+  --text: var(--ds-text, #292a2e);
+  --subtle: var(--ds-text-subtle, #505258);
+  --line: var(--ds-border-input, #8c8f97);
+  --divider: var(--ds-border, #0b120e24);
+  --hover: var(--ds-background-neutral-subtle-hovered, #0515240f);
+  --focus: var(--ds-border-focused, #4688ec);
+}
+html[data-color-mode='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2px 2px 8px; color: var(--text); font: 14px/20px 'Atlassian Sans', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+p { margin: 0 0 8px; }
+h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; }
+h3 { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--subtle); }
+label, .label { display: block; margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--subtle); }
+
+input { width: 100%; height: 32px; padding: 4px 8px; font: inherit; color: var(--text); background: var(--ds-background-input, #fff); border: 1px solid var(--line); border-radius: 3px; }
+input::placeholder, .placeholder { color: var(--ds-text-subtlest, #6b6e76); }
+input[aria-invalid='true'] { border-color: var(--ds-border-danger, #e2483d); }
+input:disabled { color: var(--ds-text-disabled, #080f214a); background: var(--ds-background-disabled, #17171708); border-color: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+
+button { font: inherit; color: var(--text); cursor: pointer; background: var(--ds-background-neutral, #0515240f); border: 0; border-radius: 3px; padding: 6px 12px; }
+button:disabled { cursor: default; }
+.primary { width: 100%; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ds-text-inverse, #fff); background: var(--ds-background-brand-bold, #1868db); }
+.primary:hover { background: var(--ds-background-brand-bold-hovered, #1558bc); }
+.primary:disabled { color: var(--ds-text-disabled, #080f214a); background: var(--ds-background-disabled, #17171708); }
+.link { padding: 0; background: none; color: var(--ds-link, #1868db); }
+.link:hover { text-decoration: underline; }
+
+.field { margin-bottom: 12px; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.service, .budget { display: block; overflow-wrap: anywhere; }
+.budget, .hint, .account { font-size: 12px; line-height: 16px; color: var(--subtle); }
+
+.picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 5px 8px; text-align: left; background: var(--ds-background-input, #fff); border: 1px solid var(--line); }
+.picker:hover { background: var(--ds-background-input-hovered, #f8f8f8); }
+.chevron { flex: none; width: 7px; height: 7px; margin: -3px 4px 0 0; border: solid var(--subtle); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.menu { margin-top: 4px; padding: 8px; border: 1px solid var(--divider); border-radius: 3px; }
+.options { max-height: 360px; margin-top: 8px; overflow-y: auto; }
+.options .hint { padding: 8px; margin: 0; }
+.option { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 6px 8px; text-align: left; background: none; }
+.option:hover { background: var(--hover); }
+.option[aria-current] { color: var(--ds-text-selected, #1868db); background: var(--ds-background-selected, #e9f2fe); }
+.boxed { max-height: 400px; border: 1px solid var(--divider); border-radius: 3px; }
+
+.error { margin: 4px 0 0; font-size: 12px; line-height: 16px; color: var(--ds-text-danger, #ae2e24); }
+.error:empty, .done:empty { display: none; }
+form > .error { margin-bottom: 8px; }
+.done { margin: 8px 0 0; color: var(--ds-text-success, #4c6b1f); }
+.notice { margin-bottom: 12px; padding: 8px; border-radius: 3px; color: var(--ds-text-warning, #9e4c00); background: var(--ds-background-warning, #fff5db); }
+
+.entries { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--divider); }
+.entries h3, .entries li { display: flex; justify-content: space-between; gap: 12px; }
+.entries ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.entries li { padding: 4px 0; }
+.entries li > :last-child { flex: none; font-variant-numeric: tabular-nums; }
+.account { margin: 12px 0 0; }
+.account .link { font-size: 12px; }
+.settings { max-width: 480px; }
+.settings .hint { font-size: 14px; line-height: 20px; }
+#token-error { margin: 4px 0 12px; }
+#token-error:empty { display: block; margin: 0 0 12px; }
+.spaced { margin-top: 8px; }
+
+/* Service tree: 18px signs, with lines running down from their centres to each child. */
+.tree { --tree-line: var(--ds-border-bold, #7d818a); }
+.tree ul { margin: 0 0 0 16px; padding: 0; list-style: none; }
+.tree .root + .root { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--divider); }
+.toggle { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 6px 8px; text-align: left; overflow-wrap: anywhere; background: none; }
+.toggle:hover { background: var(--hover); }
+.branch .branch > .toggle { font-weight: 600; color: var(--subtle); }
+.sign { position: relative; flex: none; width: 18px; height: 18px; margin: 1px 0; border: 1.5px solid var(--tree-line); border-radius: 50%; }
+.sign::before, [aria-expanded='false'] > .sign::after { content: ''; position: absolute; top: 50%; left: 50%; width: 8px; height: 1.5px; background: var(--subtle); transform: translate(-50%, -50%); }
+[aria-expanded='false'] > .sign::after { transform: translate(-50%, -50%) rotate(90deg); }
+.tree li { position: relative; padding-left: 16px; }
+.tree li::before { content: ''; position: absolute; top: 0; left: 0; width: 14px; height: 16px; border: solid var(--divider); border-width: 0 0 1px 1px; border-bottom-left-radius: 4px; }
+.tree li:not(:last-child)::after { content: ''; position: absolute; top: 12px; bottom: 0; left: 0; border-left: 1px solid var(--divider); }
+.tree .option { overflow-wrap: anywhere; font-weight: 500; }
+
+.disconnect { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--divider); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.danger { color: var(--ds-text-inverse, #fff); background: var(--ds-background-danger-bold, #c9372c); }
+.danger:hover { background: var(--ds-background-danger-bold-hovered, #ae2e24); }
+
+.picker:disabled { color: var(--text); background: var(--ds-background-disabled, #17171708); border-color: transparent; }
+.picker:disabled .chevron { visibility: hidden; }
