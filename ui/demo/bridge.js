@@ -13,7 +13,7 @@ else store.secret.set('token:demo', { token: 'good-token', personId: '11', name:
 
 const handlers = createHandlers({
   store,
-  jira: { askForAccess: async () => {}, addWorklog: async () => (params.has('noworklog') ? Promise.reject(new Error('demo')) : '1'), removeWorklog: async () => {}, isProjectAdmin: async () => !params.has('notadmin'), issueDetails: async () => ({ summary: 'Checkout button does nothing', status: 'In Progress', site: 'https://example.atlassian.net' }) },
+  jira: { askForAccess: async () => {}, addWorklog: async () => (params.has('noworklog') ? Promise.reject(new Error('demo')) : '1'), removeWorklog: async () => {}, isAdmin: async () => !params.has('notadmin'), issueDetails: async () => ({ summary: 'Checkout button does nothing', status: 'In Progress', site: 'https://example.atlassian.net' }) },
   productive: (token) => createProductive({ fetch: api.fetch, token, orgId: '77' }),
 });
 const context = { accountId: 'demo', adminPanel: !params.has('notadmin'), extension: { project: { id: '1' }, issue: { id: '5001', key: 'DEMO-12' } } };

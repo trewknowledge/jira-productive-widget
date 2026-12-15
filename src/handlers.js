@@ -65,8 +65,8 @@ export function createHandlers({ store, jira, productive, now = Date.now }) {
   }
 
   async function requireAdmin(context) {
-    if (!(await jira.isProjectAdmin(projectOf(context)))) {
-      throw new UserError('notAdmin', 'Only admins of this Jira project can change its Productive connection.');
+    if (!(await jira.isAdmin(projectOf(context)))) {
+      throw new UserError('notAdmin', 'Only a project admin or Jira admin can change this project’s Productive connection.');
     }
   }
 

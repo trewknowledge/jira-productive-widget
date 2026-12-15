@@ -20,7 +20,7 @@ function setup({ connected = true, admin = true, adminPanel = false } = {}) {
       askForAccess: jiraCall('ask', () => {}),
       addWorklog: jiraCall('add', (issueId, w) => { const id = String(700 + worklogs.size); worklogs.set(id, { issueId, ...w }); return id; }),
       removeWorklog: jiraCall('remove', (_, id) => worklogs.delete(id)),
-      isProjectAdmin: async () => admin,
+      isAdmin: async () => admin,
       issueDetails: async () => ({ summary: 'Broken checkout', status: 'In Progress', site: 'https://example.atlassian.net' }),
     },
     productive: (token) => createProductive({ fetch: (...a) => api.fetch(...a), token, orgId: '77', wait: async () => {} }),
@@ -282,7 +282,7 @@ test('a timer needs a service, and a note where the budget asks for one', async 
   assert.equal(api.entries.length, 0);
 });
 
-test('only project admins can see or change the connection', async () => {
+test('only admins can see or change the connection', async () => {
   const { sam, store } = await connected({ admin: false, connected: false });
   for (const [name, payload] of [['loadSettings'], ['searchProjects', {}], ['saveProject', { projectId: '900' }], ['disconnectProject']]) {
     assert.equal((await sam(name, payload)).code, 'notAdmin', name);
@@ -299,7 +299,7 @@ test('an admin connects a project and the panel starts working', async () => {
 
 test('lets Forge ask for access, and never reports a failed check as "not an admin"', async () => {
   const run = (error) => createHandlers({
-    store: fakeStore(), productive: () => ({}), jira: { isProjectAdmin: async () => { throw error; } },
+    store: fakeStore(), productive: () => ({}), jira: { isAdmin: async () => { throw error; } },
   }).loadSettings({ context: { accountId: 'sam', extension: { project: { id: '1' } } } });
   await assert.rejects(run(Object.assign(new Error('Authentication Required'), { name: 'NEEDS_AUTHENTICATION_ERR' })));
   assert.equal((await run(new Error('Jira permission check failed (500)'))).code, 'unexpected');
