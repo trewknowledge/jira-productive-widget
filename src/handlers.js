@@ -28,14 +28,15 @@ const isDate = (v) => {
 const needsConsent = (e) => e?.name === 'NEEDS_AUTHENTICATION_ERR';
 
 /**
- * When a worklog started, in Jira's format. We only know the day, so it's noon where the person is,
- * or right now if it's still morning. `utcOffset` is minutes ahead of UTC.
+ * When a worklog started, in Jira's format. Time for today is stamped with the moment it's logged, so it
+ * shows up with the newest entries on the ticket, which Jira orders by start. For another day it's noon
+ * where the person is. `utcOffset` is minutes ahead of UTC.
  */
 export function worklogStart(date, utcOffset, now) {
   const offset = (Number.isInteger(utcOffset) && Math.abs(utcOffset) <= 840 ? utcOffset : 0) * 60000;
-  const noon = Date.parse(`${date}T12:00:00Z`) - offset;
   const isToday = new Date(now + offset).toISOString().startsWith(date);
-  return new Date(isToday ? Math.min(noon, now) : noon).toISOString().replace('Z', '+0000');
+  const started = isToday ? now : Date.parse(`${date}T12:00:00Z`) - offset;
+  return new Date(started).toISOString().replace('Z', '+0000');
 }
 
 const covers = (budget, date) => (!budget.start || budget.start <= date) && (!budget.end || date <= budget.end);
@@ -64,8 +65,8 @@ export function createHandlers({ store, jira, productive, now = Date.now }) {
   }
 
   async function requireAdmin(context) {
-    if (!(await jira.isProjectAdmin(projectOf(context)))) {
-      throw new UserError('notAdmin', 'Only admins of this Jira project can change its Productive connection.');
+    if (!(await jira.isAdmin(projectOf(context)))) {
+      throw new UserError('notAdmin', 'Only a project admin or Jira admin can change this project’s Productive connection.');
     }
   }
 

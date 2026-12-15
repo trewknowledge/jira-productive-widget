@@ -3,7 +3,7 @@ app:
   runtime:
     name: nodejs24.x
 modules:
-  # The same panel twice: Jira shows project admins the second one, which offers to connect the project.
+  # The same panel twice: Jira shows project admins and Jira admins the second one, which offers to connect the project.
   jira:issueContext:
     - key: productive-time-panel
       title: TK Time Tracking
@@ -13,7 +13,9 @@ modules:
         function: resolver
       displayConditions:
         not:
-          isProjectAdmin: true
+          or:
+            isProjectAdmin: true
+            hasGlobalPermission: ADMINISTER
     - key: productive-time-panel-admin
       title: TK Time Tracking
       label: Log time
@@ -21,7 +23,9 @@ modules:
       resolver:
         function: admin-resolver
       displayConditions:
-        isProjectAdmin: true
+        or:
+          isProjectAdmin: true
+          hasGlobalPermission: ADMINISTER
   jira:projectSettingsPage:
     - key: productive-project-settings
       title: TK Time Tracking

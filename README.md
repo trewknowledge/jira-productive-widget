@@ -2,7 +2,7 @@
 
 A private Forge app that adds a "TK Time Tracking" section to Jira tickets. People pick a budget and service, then log time or run a timer. Entries go to Productive under their own account, and a matching worklog is added to the Jira ticket. Changing or deleting an entry in Productive later doesn't change its Jira worklog.
 
-- **Project admins** connect a Jira project to a Productive project once, from the panel on any ticket. They can change or disconnect it later with "Change or disconnect project" at the bottom of the panel, or in Project settings → Apps → TK Time Tracking.
+- **Project admins and Jira admins** connect a Jira project to a Productive project once, from the panel on any ticket. They can change or disconnect it later with "Change or disconnect project" at the bottom of the panel, or in Project settings → Apps → TK Time Tracking.
 - **Everyone else** connects their own Productive account once, by pasting a personal access token. Tokens are kept in Forge's encrypted storage and are never sent back to the browser.
 
 ## Try it without Jira
@@ -84,7 +84,7 @@ The docs don't settle these, so check them before rolling out. If something fail
 5. The entry links to the Jira ticket in Productive, like one from the old widget. The app writes the same fields in the same format.
 6. The ticket's own Time tracking field goes up by the same amount, **once**. Check this again after going live, because the sandbox may not be connected to Jira. If it goes up twice, Productive is adding worklogs itself: remove the `addWorklog` step from `src/handlers.js`.
 7. Starting the timer also starts one in Productive, it survives a page reload, and **Stop and log** saves the time without another click. Check the ticket's Time tracking goes up once. Then stop one from Productive instead: an open panel notices within 20 seconds and adds the Jira worklog. If no panel is open, that happens the next time that person opens a ticket.
-8. Someone who isn't a project admin doesn't see "Connect this project" and can't change the connection. Project admins do see it, and everyone sees the panel only once.
+8. Someone who is neither a project admin nor a Jira admin doesn't see "Connect this project" and can't change the connection. Both kinds of admin do see it, and everyone sees the panel only once.
 
 ## Where things are
 

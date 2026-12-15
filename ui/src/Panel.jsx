@@ -52,7 +52,7 @@ function NotConnected({ canConnect, onConnected }) {
         This Jira project isn’t connected to Productive yet.{' '}
         {canConnect
           ? 'Connect it once and everyone on the project can track time.'
-          : 'Ask one of this project’s admins to connect it from this panel.'}
+          : 'Ask a project admin or Jira admin to connect it from this panel.'}
       </p>
       {canConnect && <button type="button" onClick={() => setConnecting(true)}>Connect this project</button>}
     </>
